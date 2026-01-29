@@ -1,12 +1,16 @@
 #include <Wire.h>
 #include <Adafruit_GFX.h>
-#include <Adafruit_SSD1306.h>
+#include <Adafruit_SH110X.h>
 #include "AnaFrames.h"
 
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
 
-Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
+#define SDA_PIN 8   // your working pins
+#define SCL_PIN 9
+
+Adafruit_SH1106G display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
+
 
 const unsigned char* frames[] = {
  frame0,
@@ -20,19 +24,19 @@ frame61,frame62,frame63,frame64,frame65,frame66,frame67,frame68,frame69,frame70,
 frame71,frame72,frame73,frame74,frame75,frame76,frame77,frame78,frame79,frame80,
 frame81,frame82,frame83,frame84,frame85
 };
-
 int frameCount = sizeof(frames) / sizeof(frames[0]);
 
 void setup() {
-  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);
+  Wire.begin(SDA_PIN, SCL_PIN);
+  display.begin(0x3C, true);
   display.clearDisplay();
 }
 
 void loop() {
-  for(int i = 0; i < frameCount; i++){
+  for (int i = 0; i < frameCount; i++) {
     display.clearDisplay();
-    display.drawBitmap(0, 0, frames[i], 128, 64, WHITE);
+    display.drawBitmap(0, 0, frames[i], 128, 64, SH110X_WHITE);
     display.display();
-    delay(50);  // animation speed
+    delay(100);
   }
 }
